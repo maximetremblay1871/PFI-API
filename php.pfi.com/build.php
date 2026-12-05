@@ -27,7 +27,11 @@ const ACTIVE_PAGE = Page::Builds;
         
         <main>
             <h1 class="py-3 mt-3">Builds des utilisateurs</h1>
-
+            <?php if (IS_AUTH) : ?>
+<hr>
+            <a href="<?= Page::BuildAdd->url() ?>" class="btn btn-success mt-auto align-self-start"><?= Page::BuildAdd->text() ?></a>
+            <hr>
+            <?php endif; ?>
             <!--Bloc produits-Products block-->
             <?php include_once TEMPLATE . '/build.php'; ?>
             <!--Bloc produits-Products block-->

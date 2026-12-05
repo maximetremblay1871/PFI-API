@@ -6,4 +6,8 @@ const DB_CONFIG = {
     database: process.env.DB_NAME
 };
 
+export const JWT_CONFIG = {
+    secret: process.env.JWT_SECRET
+};
+
 export default DB_CONFIG;

@@ -3,14 +3,20 @@ import http from 'node:http';
 import setDefaultHeaders from '#middlewares/set-default-headers.js';
 import parseUrl from '#middlewares/parse-url.js';
 import matchRoute from '#middlewares/match-route.js';
+import validateParams from '#middlewares/validate-params.js';
+import validateKey from '#middlewares/validate-key.js';
+import validateJWTCookie from '#middlewares/validate-jwt-cookie.js';
+import authorizeUser from '#middlewares/authorize-user.js';
+import handleCORS from '#middlewares/handle-cors.js';
 import { middlewarePipeline } from '#tools';
+import Redis from '#services/redis.js';
 
-const PORT = 3000;
+const PORT = 3010;
 
 const server = http.createServer();
 
 server.on('request', async (req, res) => {
-        
+
     res.locals = {
         requestID: crypto.randomUUID(),
         url: {},
@@ -21,12 +27,19 @@ server.on('request', async (req, res) => {
 
         if (! await middlewarePipeline(req, res, 
             [
+                handleCORS,
                 setDefaultHeaders,
                 parseUrl,
-                matchRoute
+                matchRoute,
+                validateParams,
+                validateJWTCookie,
+                validateKey,
+                authorizeUser
             ]
         )) return;        
-          
+
+        await Redis.connect();
+
         if (!await res.locals.route.handler(req, res)) return;                      
 
     } catch (err) {
@@ -39,7 +52,7 @@ server.on('request', async (req, res) => {
         return;
 
     }
-    
+
 });
 
 

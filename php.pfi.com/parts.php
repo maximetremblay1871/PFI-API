@@ -26,8 +26,13 @@ const ACTIVE_PAGE = Page::Parts;
         <!--Bloc entête-Header block-->
         
         <main>
+            
             <h1 class="py-3 mt-3">Parts des ordinateurs</h1>
-
+            <?php if (IS_AUTH): ?>
+                <hr>
+                <a href="<?= Page::PartAdd->url() ?>" class="btn btn-success mt-auto align-self-start"><?= Page::PartAdd->text() ?></a>
+                <hr>
+            <?php endif; ?>
             <!--Bloc produits-Products block-->
             <?php include_once TEMPLATE . '/part.php'; ?>
             <!--Bloc produits-Products block-->

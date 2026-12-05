@@ -1,0 +1,193 @@
+<?php
+
+//Commun à toutes les pages
+require_once 'core/error-exception.php';
+require_once 'src/initialization.php';
+require_once 'src/Page.php';
+
+// Spécifique à cette page
+require_once CORE . '/Database.php';
+require_once SRC . '/PartDAL.php';
+require_once CORE . '/Upload.php';
+
+const ACTIVE_PAGE = Page::PartAdd;
+notAuthRedirectHome();
+$connexion = Database::getConnexion($dbConfig);
+$messages = [];
+
+$globalMessageColor = 'text-danger';
+
+$allowedTypes = ['image/png', 'image/jpeg', 'image/avif', 'image/webp'];
+
+$name = '';
+$description = '';
+$image = '';
+$alt = '';
+$price = 0;
+
+if (IS_POST) {
+
+    //var_dump($_POST);
+    //var_dump($_FILES);
+
+    // Volontairement ici nous ne validons pas l'image ou la taille du texte)
+    // Normalement nous ferions toute la série des validations
+
+    $name = $_POST['name'] ?? '';
+    if (empty($name)) {
+        $messages['name'] = 'Le titre est obligatoire.';
+        
+    }
+
+    $description = $_POST['description'] ?? '';
+    if (empty($description)) {
+        $messages['description'] = 'La description est obligatoire.';
+        
+    }
+    $category = $_POST['category'] ?? '';
+    if (empty($category)) {
+        $messages['category'] = 'La catégorie est obligatoire.';
+        
+    }
+
+    // Comme l'image n'est pas obligatoire, on doit partir de l'information en base de donnée
+
+    
+    $price = (float)$_POST['price'] ?? 0;
+    if ($price === 0) {
+        $messages['price'] = 'L\'attribut PRICE est obligatoire.';
+       
+    }
+
+    //var_dump($messages);
+
+    if(empty($messages)) {
+
+        if (!empty($_FILES['image']['name']) && Upload::move('image', UPLOAD, $allowedTypes)) {
+            
+            $image = $_FILES['image']['name'];
+
+        }
+
+        if (PartDAL::insertOne($connexion, $category,$name, $description, $image, $price)) {
+
+            $messages['global'] = 'Le produit a été ajouté.';
+            $globalMessageColor = 'text-success';
+
+        } else {
+
+            $messages['global'] = 'Une erreur est survenue au moment de l\'enregistrement.';
+
+        }
+
+    } else {
+
+        $messages['global'] = 'Le formulaire est invalide.';
+
+    }
+ 
+ } 
+ //else{
+
+//     // Affichage par défaut
+//     $name = $part['name'];
+//     $description = $part['description'];
+//     $image = $part['image'];
+//     $price = $part['price'];
+//     $category = $part['category'];
+
+
+//     $messages['global'] = 'Tous les champs, sauf image, sont obligatoires.';
+
+// }
+
+?>
+<!DOCTYPE html>
+<html lang="fr">
+
+<!--Bloc entête document-Head block-->
+<?php include_once TEMPLATE . '/head.php'; ?>
+<!--Bloc entête document-Head block-->
+
+<body>
+    
+    <!--Contenant principal pour largeur du contenu-Main container-->
+    <div class="container">
+
+        <!--Bloc entête-Header block-->
+        <?php include_once TEMPLATE . '/header.php'; ?>
+        <!--Bloc entête-Header block-->
+        
+        <main>
+            <h1 class="py-3 mt-3">Ajouter une part</h1>
+
+            <hr>
+            <a href="<?= Page::Parts->url() ?>" class="btn btn-success mt-auto align-self-start"><?= Page::Parts->text() ?></a>
+            <hr>
+
+            <!--Bloc formulaire-->
+            <div class="col-md-4 mx-auto">                         
+
+                      <form method="post" enctype="multipart/form-data" novalidate>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label"><span class="text-danger">*</span> Nom</label>
+                        <input name="name" type="text" class="form-control" id="name" aria-describedby="nameHelp" value="<?= htmlspecialchars($name) ?>" autofocus>
+                        <div id="nameHelp" class="form-text text-danger"><?= $messages['name'] ?? '' ?></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label"><span class="text-danger">*</span>Description</label>
+                        <input name="description" type="text" class="form-control" id="description" aria-describedby="descriptionHelp" value="<?= htmlspecialchars($description) ?>">
+                        <div id="descriptionHelp" class="form-text text-danger"><?= $messages['description'] ?? '' ?></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label"><span class="text-danger">*</span>Prix</label>
+                        <input name="price" type="number" class="form-control" id="price" aria-describedby="priceHelp" value="<?=$price?>">
+                        <div id="priceHelp" class="form-text text-danger"><?= $messages['price'] ?? '' ?></div>
+                    </div>
+                     <div>
+                        <label for="price" class="form-label"><span class="text-danger">*</span>Catégorie</label> <br>
+                        <input name="category" type="radio"  id="CPU" aria-describedby="priceHelp" value="cpu" >
+                        <label for="CPU"> CPU</label><br>
+                        <input name="category" type="radio"  id="GPU" aria-describedby="priceHelp" value="gpu" >
+                        <label for="GPU"> GPU</label><br>
+                        <input name="category" type="radio"  id="RAM" aria-describedby="priceHelp" value="ram" >
+                        <label for="RAM"> RAM</label><br>
+                        <input name="category" type="radio" id="Motherboard" aria-describedby="priceHelp" value="motherboard" >
+                        <label for="Motherboard"> Motherboard</label><br>
+                  
+                        <div id="priceHelp" class="form-text text-danger"><?= $messages['price'] ?? '' ?></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label"><span class="text-danger"></span>Image</label>
+                        <input name="image" type="file" class="form-control" id="image" aria-describedby="imageHelp" accept=".jpg,.png,.webp,.avif">
+                        <div id="imageHelp" class="form-text text-danger"><?= $messages['image'] ?? '' ?></div>
+                    </div>
+
+                    <div><img class="pb-3" style="max-width:250px" src="<?= PRODUCT_IMG . '/' . $image ?>"/></div>
+
+                    
+                    
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+
+                </form>
+
+                <div id="global-message" class="my-5 <?= $globalMessageColor ?>"><?= $messages['global'] ?? '' ?></dib>
+
+            </div>
+            <!--Bloc formulaire-->
+                        
+        </main>
+        
+        <!--Bloc pied de page-Footer block-->
+        <?php include_once TEMPLATE . '/footer.php'; ?>
+        <!--Bloc pied de page-Footer block-->
+        
+    </div>
+    <!--Contenant principal-->
+   
+</body>
+</html>
+

@@ -12,6 +12,9 @@ function redirect(String $url): void {
 function notAdminRedirectHome() {
    if (!IS_ADMIN) redirect(Page::Home->url());
 }
+function notAuthRedirectHome() {
+   if (!IS_AUTH) redirect(Page::Home->url());
+}
 
 // Pour débug, Dump
 function pre(Mixed $data): void {
