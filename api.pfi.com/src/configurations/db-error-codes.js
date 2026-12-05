@@ -38,4 +38,5 @@ const DB_ERROR_CODES = Object.freeze({
 
 });
 
+export { DB_ERROR_CODES };
 export default DB_ERROR_CODES;

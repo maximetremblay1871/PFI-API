@@ -5,7 +5,7 @@ require_once '../core/error-exception.php';
 require_once '../src/initialization.php';
 require_once SRC . '/Page.php';
 
-//notAdminRedirectHome();
+notAdminRedirectHome();
 
 // Spécifique à cette page
 require_once CORE . '/Database.php';

@@ -4,10 +4,19 @@
     car le module n'a pas de 'export default' 
 */
 import { testRoutes } from "#mvc-routes/test-routes.js";
+import { partRoutes } from "#mvc-routes/part-routes.js";
+import { partRoutesV2 } from "#mvc-routes/part-routes-v2.js";
+import { authRoutes } from "#mvc-routes/auth-routes.js";
+import { apiRoutes } from "#mvc-routes/api-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
-    ...testRoutes
+    ...testRoutes,
+    ...partRoutes,
+    ...partRoutesV2,
+    ...authRoutes,
+    ...apiRoutes
+
 ];
 
 const matchRoute = (req, res) => {

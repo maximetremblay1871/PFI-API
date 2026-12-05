@@ -35,9 +35,7 @@ $products = PartDAL::selectAll(Database::getConnexion($dbConfig));
         <main>
             <h1 class="py-3 mt-3">Gestion des parts</h1>
 
-            <hr>
-            <a href="<?= Page::AdminPartAdd->url() ?>" class="btn btn-success mt-auto align-self-start"><?= Page::AdminPartAdd->text() ?></a>
-            <hr>
+         
 
             <!--Bloc produits-Products block-->
                         

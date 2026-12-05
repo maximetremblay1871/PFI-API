@@ -22,11 +22,12 @@ enum Page
     case AdminPartAdd;
     case AdminPartEdit;
     case AdminPartDelete;
-
+    case PartAdd;
     case AdminBuilds;
     case AdminBuildAdd;
     case AdminBuildEdit;
     case AdminBuildDelete;
+    case BuildAdd;
 
     public function text(): string {
 
@@ -36,7 +37,7 @@ enum Page
             Page::About => 'À propos',
             Page::Parts => 'Parts',
             Page ::Builds => 'Builds',
-
+    
             Page::Build => 'Build',
             Page::Availability => 'Disponibilité',
             Page::Modify => 'Modifier',
@@ -50,7 +51,8 @@ enum Page
             Page::Logout => 'Déconnexion',
 
             Page::AdminParts => 'Gestion des parts',
-            Page::AdminPartAdd => 'Ajouter une part',
+            Page::PartAdd => 'Ajouter une part',
+            Page::BuildAdd => 'Ajouter un build',
             Page::AdminPartEdit => 'Modifier cette part',
             Page::AdminPartDelete => 'Supprimer cette part',
 
@@ -87,8 +89,9 @@ enum Page
             Page::AdminParts => URL_ROOT . 'admin/parts.php',
             Page::AdminPartAdd => URL_ROOT . 'admin/part-ajouter.php',
             Page::AdminPartEdit => URL_ROOT . 'admin/part-modifier.php',
-        
-
+            Page::PartAdd => URL_ROOT . 'part-ajouter.php',
+            Page::BuildAdd => URL_ROOT . 'build-ajouter.php',
+    
             Page::AdminBuilds => URL_ROOT . 'admin/builds.php',
             Page::AdminBuildAdd => URL_ROOT . 'admin/build-ajouter.php',
             Page::AdminBuildEdit => URL_ROOT . 'admin/build-modifier.php',

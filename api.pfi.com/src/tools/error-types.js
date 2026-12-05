@@ -1,6 +1,6 @@
 /* Custom error types */
 
-export const ErrorTypes = {
+const ErrorTypes = {
 
     // Database
 
@@ -11,4 +11,15 @@ export const ErrorTypes = {
     DuplicateEntryError : class extends Error {
         constructor(msg) { super(msg); this.name = 'DuplicateEntryError'; }
     },
-};
+
+    MimeTypeError : class extends Error {
+	    constructor(msg) { super(msg); this.name = 'MimeTypeError'; }
+    },
+
+    FileSizeError : class extends Error {
+        constructor(msg) { super(msg); this.name = 'FileSizeError'; }
+    },
+
+}
+
+export default ErrorTypes;

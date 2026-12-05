@@ -1,9 +1,9 @@
-const BASE_URL = 'http://your-domain-here.com/errors';
+const BASE_URL = 'http://api.pfi.com/errors';
 
 const PROBLEMS = Object.freeze({
 
     // https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status#client_error_responses
-    
+
     VALIDATION_FAILED:  {
         type: `${BASE_URL}/validation-failed`,
         title: "Validation failed",
@@ -46,7 +46,7 @@ const PROBLEMS = Object.freeze({
 
     NOT_FOUND:  {
         type: `${BASE_URL}/not-found`,
-        title: "Ressouce does not exists",
+        title: "Resource does not exist",
         instance: `${BASE_URL}/occurrences/`,
         code: "NOT_FOUND",
         status : 404,
@@ -91,7 +91,7 @@ const PROBLEMS = Object.freeze({
         code: "TOO_MANY_REQUESTS",
         status : 429,
     },
-    
+
     // 500
     INTERNAL_SERVER_ERROR:  {
         type: "about:blank", // default if omitted
@@ -111,4 +111,5 @@ const PROBLEMS = Object.freeze({
 
 });
 
+export { PROBLEMS };
 export default PROBLEMS;

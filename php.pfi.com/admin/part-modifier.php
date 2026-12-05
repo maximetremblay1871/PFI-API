@@ -17,11 +17,11 @@ const ACTIVE_PAGE = Page::AdminPartEdit;
 $messages = [];
 $globalMessageColor = 'text-danger';
 
-$allowedTypes = ['picture/png', 'picture/jpeg', 'picture/avif', 'picture/webp'];
+$allowedTypes = ['image/png', 'image/jpeg', 'image/avif', 'image/webp'];
 
 $name = '';
 $description = '';
-$picture = '';
+$image = '';
 $alt = '';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?? false;
@@ -46,7 +46,7 @@ if (IS_POST) {
     //var_dump($_POST);
     //var_dump($_FILES);
 
-    // Volontairement ici nous ne validons pas l'picture ou la taille du texte)
+    // Volontairement ici nous ne validons pas l'image ou la taille du texte)
     // Normalement nous ferions toute la série des validations
 
     $name = $_POST['name'] ?? '';
@@ -66,8 +66,8 @@ if (IS_POST) {
         $category = $part['category'];
     }
 
-    // Comme l'picture n'est pas obligatoire, on doit partir de l'information en base de donnée
-    $picture = $part['picture'];
+    // Comme l'image n'est pas obligatoire, on doit partir de l'information en base de donnée
+    $image = $part['picture'];
     
     $price = (float)$_POST['price'] ?? 0;
     if ($price === 0) {
@@ -79,13 +79,13 @@ if (IS_POST) {
 
     if(empty($messages)) {
 
-        if (!empty($_FILES['picture']['name']) && Upload::move('picture', UPLOAD, $allowedTypes)) {
+        if (!empty($_FILES['image']['name']) && Upload::move('image', UPLOAD, $allowedTypes)) {
             
-            $picture = $_FILES['picture']['name'];
+            $image = $_FILES['image']['name'];
 
         }
 
-        if (PartDAL::updateById($connexion, $id, $category,$name, $description, $picture, $price)) {
+        if (PartDAL::updateById($connexion, $id, $category,$name, $description, $image, $price)) {
 
             $messages['global'] = 'Le produit a été modifié.';
             $globalMessageColor = 'text-success';
@@ -107,7 +107,7 @@ if (IS_POST) {
     // Affichage par défaut
     $name = $part['name'];
     $description = $part['description'];
-    $picture = $part['picture'];
+    $image = $part['picture'];
     $price = $part['price'];
     $category = $part['category'];
 
@@ -176,12 +176,12 @@ if (IS_POST) {
                     </div>
 
                     <div class="mb-3">
-                        <label for="picture" class="form-label"><span class="text-danger"></span>Image</label>
-                        <input name="picture" type="file" class="form-control" id="picture" aria-describedby="pictureHelp" accept=".jpg,.png,.webp,.avif">
-                        <div id="pictureHelp" class="form-text text-danger"><?= $messages['picture'] ?? '' ?></div>
+                        <label for="image" class="form-label"><span class="text-danger"></span>Image</label>
+                        <input name="image" type="file" class="form-control" id="image" aria-describedby="imageHelp" accept=".jpg,.png,.webp,.avif">
+                        <div id="imageHelp" class="form-text text-danger"><?= $messages['image'] ?? '' ?></div>
                     </div>
 
-                    <div><img class="pb-3" style="max-width:250px" src="<?= PRODUCT_IMG . '/' . $picture ?>"/></div>
+                    <div><img class="pb-3" style="max-width:250px" src="<?= PRODUCT_IMG . '/' . $image ?>"/></div>
 
                     
                     
