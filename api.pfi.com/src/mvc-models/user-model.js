@@ -16,7 +16,7 @@ const UserModel = {
             return row; // MariaDB retourne un tableau de résultats
 
         } catch(err) {
-
+            console.log(err);
             handleDBError(err);
 
         }  

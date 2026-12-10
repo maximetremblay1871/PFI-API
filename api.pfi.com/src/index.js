@@ -10,7 +10,12 @@ import authorizeUser from '#middlewares/authorize-user.js';
 import handleCORS from '#middlewares/handle-cors.js';
 import { middlewarePipeline } from '#tools';
 import Redis from '#services/redis.js';
-
+console.log('ENV TEST:', {
+    DB_HOST: process.env.DB_HOST,
+    DB_PORT: process.env.DB_PORT,
+    DB_USER: process.env.DB_USER,
+    DB_NAME: process.env.DB_NAME
+});
 const PORT = 3010;
 
 const server = http.createServer();
@@ -45,7 +50,7 @@ server.on('request', async (req, res) => {
     } catch (err) {
 
         // Ici pas besoin de ResponseManager.problem
-        console.log(err.message);
+        console.log(err);
         res.statusCode = 500;
         res.setHeader('Content-Type', 'text/plain'); 
         res.end('Internal Server Error');

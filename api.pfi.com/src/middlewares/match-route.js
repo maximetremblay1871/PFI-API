@@ -3,17 +3,19 @@
     quels éléments du module sont sélectionnés
     car le module n'a pas de 'export default' 
 */
-import { testRoutes } from "#mvc-routes/test-routes.js";
 import { partRoutes } from "#mvc-routes/part-routes.js";
 import { partRoutesV2 } from "#mvc-routes/part-routes-v2.js";
+import { buildRoutes } from "#mvc-routes/build-routes.js";
+import { buildRoutesV2 } from "#mvc-routes/build-routes-v2.js";
 import { authRoutes } from "#mvc-routes/auth-routes.js";
 import { apiRoutes } from "#mvc-routes/api-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
-    ...testRoutes,
     ...partRoutes,
     ...partRoutesV2,
+    ...buildRoutes,
+    ...buildRoutesV2,
     ...authRoutes,
     ...apiRoutes
 

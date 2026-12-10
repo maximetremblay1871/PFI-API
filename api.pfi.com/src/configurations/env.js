@@ -9,5 +9,5 @@ const DB_CONFIG = {
 export const JWT_CONFIG = {
     secret: process.env.JWT_SECRET
 };
-
+console.log('DB CONFIG:', DB_CONFIG);
 export default DB_CONFIG;
