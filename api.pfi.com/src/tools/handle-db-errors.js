@@ -12,7 +12,7 @@ export function handleDBError(err) {
     case DB_ERROR_CODES.DUPLICATE:             throw new ErrorTypes.DuplicateEntryError();    
     
   }
-
+  console.log(err); 
   switch (err.code) {
     
   }

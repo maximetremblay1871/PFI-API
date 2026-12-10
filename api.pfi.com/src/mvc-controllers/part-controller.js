@@ -187,7 +187,7 @@ const PartController = {
 
             });
 
-            const allowedCategories = ['CPU', 'GPU', 'RAM', 'Motherboard'];
+            const allowedCategories = ['cpu', 'gpu', 'ram', 'motherboard'];
 
             if (!allowedCategories.includes(part.category)) {
 
@@ -395,7 +395,7 @@ const PartController = {
 
             });
 
-            const allowedCategories = ['CPU', 'GPU', 'RAM', 'Motherboard'];
+            const allowedCategories = ['cpu', 'gpu', 'ram', 'motherboard'];
 
             if (!allowedCategories.includes(part.category)) {
 
@@ -549,7 +549,7 @@ const PartController = {
 
                 });
 
-                const allowedCategories = ['CPU', 'GPU', 'RAM', 'Motherboard'];
+                const allowedCategories = ['cpu', 'gpu', 'ram', 'motherboard'];
 
                 if (Object.hasOwn(cleanData, 'category') && !allowedCategories.includes(cleanData.category)) {
 

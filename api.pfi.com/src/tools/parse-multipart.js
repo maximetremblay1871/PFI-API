@@ -5,8 +5,9 @@ import path from 'node:path';
 import busboy from "busboy";
 import { fileTypeFromBuffer } from 'file-type';
 
-import ErrorTypes from "#utils/error-types.js";
-import FileManager from '#utils/file-manager.js'; // sanitizeFilename
+import ErrorTypes from './error-types.js';
+import FileManager from './file-manager.js';
+
 
 const parseMultipart = async (req, res, limits, allowedTypes, tempFolder) => {
 

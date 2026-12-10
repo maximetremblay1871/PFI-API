@@ -1,5 +1,5 @@
-import Validator from '#utils/validator.js';
-import ResponseManager from '#utils/response-magager.js';
+import Validator from '../tools/validator.js';
+import ResponseManager from '../tools/validator.js';
 import { PROBLEMS } from '#configs';
 
 const validateParams =  (req, res) => {

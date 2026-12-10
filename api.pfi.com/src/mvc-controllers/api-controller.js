@@ -1,5 +1,5 @@
 import { ResponseManager } from '#tools';
-import ApiView from '#mvc-views/api-view.js';
+import ApiView from '#mvc-views/api-views.js';
 
 const ApiController = {
 

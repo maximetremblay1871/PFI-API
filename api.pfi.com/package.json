@@ -8,6 +8,7 @@
     "dev": "node --env-file=.env --watch src/index.js"
   },
   "imports": {
+    "#configs": "./src/configurations/index.js",
     "#configurations/*": "./src/configurations/*",
     "#mvc-controllers/*": "./src/mvc-controllers/*",
     "#mvc-models/*": "./src/mvc-models/*",
@@ -15,9 +16,16 @@
     "#mvc-routes/*": "./src/mvc-routes/*",
     "#mvc-views/*": "./src/mvc-views/*",
     "#services/*": "./src/services/*",
+    "#utils/*": "./src/utils/*",
     "#tools": "./src/tools/index.js"
   },
-  "dependencies": {    
-    "mariadb": "^3.5.3"
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "busboy": "^1.6.0",
+    "dotenv": "^18.0.10",
+    "file-type": "^22.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mariadb": "^3.5.3",
+    "redis": "^6.4.0"
   }
 }

@@ -1,5 +1,5 @@
-import AuthenticationManager from "#utils/authentication-manager.js";
-import UserModel from '#models/user-model.js';
+import AuthenticationManager from '#services/authentication-manager.js';
+import UserModel from '#mvc-models/user-model.js';
 
 const validateKey = async (req, res) => {
       
