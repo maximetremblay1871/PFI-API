@@ -4,6 +4,7 @@
 require_once '../core/error-exception.php';
 require_once '../src/initialization.php';
 require_once SRC . '/Page.php';
+require_once VENDOR . '/RentalFleet/API.php';
 
 notAdminRedirectHome();
 
@@ -14,6 +15,40 @@ require_once SRC . '/BuildDAL.php';
 const ACTIVE_PAGE = Page::AdminBuilds;
 
 $builds = BuildDAL::selectAll(Database::getConnexion($dbConfig));
+// Produits provenant de l'API
+$apiBuilds = API::getBuilds();
+
+foreach($apiBuilds as $apiProduct) {
+
+    $builds[] = [
+
+        'idBuild' => $apiProduct['idBuild'],
+        'cpu' => $apiProduct['cpu'],
+        'ram' => $apiProduct['ram'],
+        'gpu' => $apiProduct['gpu'],
+        'motherboard' => $apiProduct['motherboard'],
+        'category' => $apiProduct['category'],
+        'source' => 'api'
+
+    ];
+    
+} 
+$apiProducts = API::getParts();
+
+$partNames = array_column($apiProducts, 'name', 'idPart');
+foreach ($builds as &$build) {
+
+    if (($build['source'] ?? '') !== 'api') { //Si ça ne vient pas de l'API on skip (on met le nom des parts à la place des id)
+        continue;
+    }
+
+    $build['cpu'] = $partNames[$build['cpu']] ?? 'Inconnu';
+    $build['ram'] = $partNames[$build['ram']] ?? 'Inconnu';
+    $build['gpu'] = $partNames[$build['gpu']] ?? 'Inconnu';
+    $build['motherboard'] = $partNames[$build['motherboard']] ?? 'Inconnu';
+}
+
+unset($build);
 
 ?>
 <!DOCTYPE html>
@@ -60,7 +95,8 @@ $builds = BuildDAL::selectAll(Database::getConnexion($dbConfig));
                 
                 <p>
                  
-                    <a href="<?= Page::AdminBuildDelete->url() . '?id=' . $build['idBuild'] ?>" class="btn btn-danger mt-auto align-self-start"><?= Page::AdminBuildDelete->text() ?></a>
+                    <a href="<?= Page::AdminBuildDelete->url() . '?id=' . $build['idBuild'].
+                            (($build['source'] ?? '') === 'api' ? '&source=api' : '') ?>" class="btn btn-danger mt-auto align-self-start"><?= Page::AdminBuildDelete->text() ?></a>
                 </p>
 
             </div>

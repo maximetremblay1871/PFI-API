@@ -140,5 +140,107 @@ class API
         return [];
 
     }
+     public static function getPart($idPart): array
+    {
+
+        // Utilisation de paramètre nommés 
+        // car certains paramètres sont optionnels et ont une valeur par défaut
+
+        $response = API::loginAndRequest(
+            method: HTTP_METHOD_GET,
+            route: API_DOMAIN . ROUTE_PARTS . '/' .$idPart
+        );
+
+        [$status, $headers, $data] = array_values($response);
+
+        if ($status === HTTP_STATUS_OK && $headers[HTTP_HEADER_CONTENT_TYPE] === CONTENT_TYPE_APPLICATION_JSON) {
+
+            return $data;
+
+        }
+
+        // Dans les cas d'erreurs on va retourner un tableau vide
+        // pour que la fonction qui appelle la fonction ne soit pas affectée
+        return [];
+
+    }
+    public static function getBuild($idBuild): array
+    {
+
+        // Utilisation de paramètre nommés 
+        // car certains paramètres sont optionnels et ont une valeur par défaut
+
+        $response = API::loginAndRequest(
+            method: HTTP_METHOD_GET,
+            route: API_DOMAIN . ROUTE_BUILDS . '/' .$idBuild
+        );
+
+        [$status, $headers, $data] = array_values($response);
+
+        if ($status === HTTP_STATUS_OK && $headers[HTTP_HEADER_CONTENT_TYPE] === CONTENT_TYPE_APPLICATION_JSON) {
+
+            return $data;
+
+        }
+
+        // Dans les cas d'erreurs on va retourner un tableau vide
+        // pour que la fonction qui appelle la fonction ne soit pas affectée
+        return [];
+
+    }
+    
+    public static function testPut($idPart, $data) {
+
+        $response = API::loginAndRequest(
+            method: 'PUT',
+            route: API_DOMAIN . ROUTE_PARTS . '/' .$idPart,
+            data: $data
+        );
+
+        [$status, $headers, $data] = array_values($response);
+
+        // pre($status);
+        // pre($headers);
+        // pre($data);
+       
+        return $status === 204;
+
+    }
+
+    public static function testPatch($idPart, $data) {
+
+        $response = API::loginAndRequest(
+            method: 'PATCH',
+            route: API_DOMAIN . ROUTE_PARTS . '/' .$idPart,
+            data: $data
+        );
+
+        [$status, $headers, $data] = array_values($response);
+
+        // pre($status);
+        // pre($headers);
+        // pre($data);
+       
+        return $status === 204;
+
+    }
+
+    public static function testDelete($idBuild) {
+
+        $response = API::loginAndRequest(
+            method: 'DELETE',
+            route: API_DOMAIN . ROUTE_BUILDS . '/' .$idBuild
+        );
+
+        [$status, $headers, $data] = array_values($response);
+
+        // pre($status);
+        // pre($headers);
+        // pre($data);
+       
+        return $status === 204;
+
+    }
+    
 
 }
