@@ -20,10 +20,11 @@ const CONTENT_TYPE_TEXT_PLAIN = 'text/plain';
 
 // Routes de base
 // Dans ce projet on va garder les routes au plus simple possible
-const ROUTE_PRODUCTS = '/products';
+const ROUTE_PARTS= '/parts';
+const ROUTE_BUILDS = '/builds';
 
 // API domain
-const API_DOMAIN = 'http://api.rental-fleet.com:8080';
+const API_DOMAIN = 'http://api.pfi.com';
 const API_CDN = 'http://cdn.rental-fleet.com:8080';
 
 // API Key
