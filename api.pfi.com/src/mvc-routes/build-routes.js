@@ -35,7 +35,7 @@ export const buildRoutes = [
         pattern: '/builds/:id',
         method: 'DELETE',
         handler: BuildController.destroy,
-        allow: [],
+        allow: [ROLES.ADMIN],
         validateParams: {
             id: {
                 required: true,
