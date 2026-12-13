@@ -22,9 +22,9 @@ if (!empty($search)) {
 
 }
 // Produits provenant de l'API
-$apiProducts = API::getBuilds();
+$apiBuilds = API::getBuilds();
 
-foreach($apiProducts as $apiProduct) {
+foreach($apiBuilds as $apiProduct) {
 
     $builds[] = [
 
@@ -39,6 +39,23 @@ foreach($apiProducts as $apiProduct) {
     ];
     
 } 
+$apiProducts = API::getParts();
+
+$partNames = array_column($apiProducts, 'name', 'idPart');
+foreach ($builds as &$build) {
+
+    if (($build['source'] ?? '') !== 'api') { //Si ça ne vient pas de l'API on skip (on met le nom des parts à la place des id)
+        continue;
+    }
+
+    $build['cpu'] = $partNames[$build['cpu']] ?? 'Inconnu';
+    $build['ram'] = $partNames[$build['ram']] ?? 'Inconnu';
+    $build['gpu'] = $partNames[$build['gpu']] ?? 'Inconnu';
+    $build['motherboard'] = $partNames[$build['motherboard']] ?? 'Inconnu';
+}
+
+unset($build);
+
 
 //Fin produits API
 
@@ -47,6 +64,7 @@ foreach($apiProducts as $apiProduct) {
 <div class="row">
     
     <?php foreach($builds as $build) : ?>
+     
 
     <!--Colonne-Column-->
     <div class="col-lg-4 d-flex align-items-stretch">                        

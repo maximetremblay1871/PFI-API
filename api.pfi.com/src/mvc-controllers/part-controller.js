@@ -510,128 +510,31 @@ const PartController = {
 
     },
 
-    modify: async (req, res) => {
+    
+modify: async (req, res) => {
+
+    try {
+
+        const id = res.locals.url.params.id;
+
+     
 
         try {
 
-            const id = res.locals.url.params.id;
-
-            await parseBody(req, res);
-            const data = res.locals.body;
-
-            // on définit la liste des données acceptées
-            const allowedFields = ['category', 'name', 'description', 'price'];
-
-            // on crée un nouvel objet avec juste les données acceptées
-            // on doit nettoyer les données car la requête SQL sera dynamique
-
-            const cleanData = allowedFields.reduce((acc, field) => {
-
-                if (Object.hasOwn(data, field)) {
-                    acc[field] = data[field];
-                }
-
-                return acc;
-
-            }, {});
-
-            // on s'assure qu'au moins une donnée est dans la liste
-            const valid = Object.keys(cleanData).some(key => allowedFields.includes(key));
-
-            if (valid) {
-
-                const err = Validator.validate(cleanData, {
-
-                    category: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
-                    name: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
-                    description: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
-                    price: { required: false, type: VALIDATOR_TYPES.INTEGER, min: 1, max: 2147483647 },
-
-                });
-
-                const allowedCategories = ['cpu', 'gpu', 'ram', 'motherboard'];
-
-                if (Object.hasOwn(cleanData, 'category') && !allowedCategories.includes(cleanData.category)) {
-
-                    err.category = "Invalid category.";
-
-                }
-
-                for (const [key, value] of Object.entries(cleanData)) {
-
-                    if (value === null || value === undefined || value === '') {
-
-                        err[key] = "Invalid value.";
-
-                    }
-
-                }
-
-                if (Object.keys(err).length > 0) {
-
-                    ResponseManager.problem(req, res, PROBLEMS.VALIDATION_FAILED,
-                        "Fields are missing or values are invalid.",
-                        {
-                            errors: err
-                        }
-                    );
-
-                    return false;
-
-                }
-
-                if (Object.hasOwn(cleanData, 'price')) {
-
-                    cleanData.price = Number(cleanData.price);
-
-                }
-
-                const success = await PartModel.modifyById(id, cleanData);
-
-                if (success) {
-
-                    res.statusCode = 204;
-                    res.removeHeader('Content-Type');
-                    res.end();
-
-                    return true;
-
-                }
-
-                ResponseManager.problem(req, res, PROBLEMS.NOT_FOUND,
-                    "Resource does not exist."
-                );
-
-                return false;
-
-            } else {
-
-                ResponseManager.problem(req, res, PROBLEMS.VALIDATION_FAILED,
-                    "Fields are missing or values are invalid."
-                );
-
-                return false;
-
-            }
+            await parseMultipart(req, res, UPLOAD_LIMIT, UPLOAD_ALLOWED_TYPES, FOLDERS.TMP);
 
         } catch (err) {
 
-            if (err instanceof ErrorTypes.DuplicateEntryError) {
+            if (err instanceof ErrorTypes.MimeTypeError) {
 
-                ResponseManager.problem(req, res, PROBLEMS.DUPLICATE,
-                    "Duplicate entry."
-                );
-
+                ResponseManager.problem(req, res, PROBLEMS.UNSUPPORTED_MEDIA_TYPE, err.message);
                 return false;
 
             }
 
-            if (err instanceof ErrorTypes.DatabaseError) {
+            if (err instanceof ErrorTypes.FileSizeError) {
 
-                ResponseManager.problem(req, res, PROBLEMS.SERVICE_UNAVAILABLE,
-                    "Service Unavailable"
-                );
-
+                ResponseManager.problem(req, res, PROBLEMS.CONTENT_TOO_LARGE, err.message);
                 return false;
 
             }
@@ -640,7 +543,147 @@ const PartController = {
 
         }
 
+        const data = res.locals.body;
+
+    
+
+        const allowedFields = ['category', 'name', 'description', 'price'];
+
+        const cleanData = allowedFields.reduce((acc, field) => {
+
+            if (Object.hasOwn(data, field)) {
+                acc[field] = data[field];
+            }
+
+            return acc;
+
+        }, {});
+
+    
+
+        const picture = res.locals.files.picture;
+
+        if (picture) {
+            cleanData.picture = picture.tempFilename;
+        }
+
+      
+
+        const valid = Object.keys(cleanData).length > 0;
+
+        if (!valid) {
+
+            await FileManager.deleteRequestTempFiles(FOLDERS.TMP, res.locals.files);
+
+            ResponseManager.problem(req, res, PROBLEMS.VALIDATION_FAILED,
+                "Fields are missing or values are invalid."
+            );
+
+            return false;
+
+        }
+
+        const err = Validator.validate(cleanData, {
+
+            category: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
+            name: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
+            description: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
+            picture: { required: false, type: VALIDATOR_TYPES.STRING, max: 252 },
+            price: { required: false, type: VALIDATOR_TYPES.INTEGER, min: 1, max: 2147483647 },
+
+        });
+
+        const allowedCategories = ['cpu', 'gpu', 'ram', 'motherboard'];
+
+        if (Object.hasOwn(cleanData, 'category') && !allowedCategories.includes(cleanData.category)) {
+
+            err.category = "Invalid category.";
+
+        }
+
+        for (const [key, value] of Object.entries(cleanData)) {
+
+            if (value === null || value === undefined || value === '') {
+
+                err[key] = "Invalid value.";
+
+            }
+
+        }
+
+        if (Object.keys(err).length > 0) {
+
+            await FileManager.deleteRequestTempFiles(FOLDERS.TMP, res.locals.files);
+
+            ResponseManager.problem(req, res, PROBLEMS.VALIDATION_FAILED,
+                "Fields are missing or values are invalid.",
+                { errors: err }
+            );
+
+            return false;
+
+        }
+
+    
+     
+
+        if (picture) {
+
+            await FileManager.move(
+                FOLDERS.TMP,
+                picture.tempFilename,
+                FOLDERS.PUBLIC,
+                picture.tempFilename
+            );
+
+        }
+
+      
+
+        if (Object.hasOwn(cleanData, 'price')) {
+            cleanData.price = Number(cleanData.price);
+        }
+
+        const success = await PartModel.modifyById(id, cleanData);
+
+        if (success) {
+
+            res.statusCode = 204;
+            res.removeHeader('Content-Type');
+            res.end();
+
+            return true;
+
+        }
+
+        ResponseManager.problem(req, res, PROBLEMS.NOT_FOUND,
+            "Resource does not exist."
+        );
+
+        return false;
+
+    } catch (err) {
+
+        if (err instanceof ErrorTypes.DuplicateEntryError) {
+
+            ResponseManager.problem(req, res, PROBLEMS.DUPLICATE, "Duplicate entry.");
+            return false;
+
+        }
+
+        if (err instanceof ErrorTypes.DatabaseError) {
+
+            ResponseManager.problem(req, res, PROBLEMS.SERVICE_UNAVAILABLE, "Service Unavailable");
+            return false;
+
+        }
+
+        throw err;
+
     }
+
+},
+
 
 };
 

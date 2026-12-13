@@ -25,7 +25,7 @@ const ROUTE_BUILDS = '/builds';
 
 // API domain
 const API_DOMAIN = 'http://api.pfi.com';
-const API_CDN = 'http://cdn.rental-fleet.com:8080';
+const API_CDN = 'http://cdn.api.com/';
 
 // API Key
 $ini_array = parse_ini_file('api.ini', true);

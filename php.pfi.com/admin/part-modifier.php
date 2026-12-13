@@ -4,6 +4,7 @@
 require_once '../core/error-exception.php';
 require_once '../src/initialization.php';
 require_once SRC . '/Page.php';
+require_once VENDOR . '/RentalFleet/API.php';
 
 notAdminRedirectHome();
 
@@ -25,15 +26,22 @@ $image = '';
 $alt = '';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?? false;
+$source = $_GET['source'] ?? null;
 
 if ($id === false) {
 
     header('Location: '. Page::AdminParts->url());
 
 }
-
+if ($source !== 'api'){
 $connexion = Database::getConnexion($dbConfig);
 $part = PartDAL::selectById($connexion, $id);
+}
+else{
+    $part = API::getPart($id);
+    $part['source'] = 'api'
+  ;
+}
 
 if ($part === false) {
 
@@ -42,49 +50,59 @@ if ($part === false) {
 }
 
 if (IS_POST) {
-
+    $data = [];
     //var_dump($_POST);
     //var_dump($_FILES);
 
     // Volontairement ici nous ne validons pas l'image ou la taille du texte)
     // Normalement nous ferions toute la série des validations
-
+    
     $name = $_POST['name'] ?? '';
     if (empty($name)) {
-        $messages['name'] = 'Le titre est obligatoire.';
         $name = $part['name'];
+    }
+    else{
+        $data['name'] = $name; 
     }
 
     $description = $_POST['description'] ?? '';
     if (empty($description)) {
-        $messages['description'] = 'La description est obligatoire.';
         $description = $part['description'];
+    }
+    else{
+        $data['description'] = $description;
     }
     $category = $_POST['category'] ?? '';
     if (empty($category)) {
-        $messages['category'] = 'La catégorie est obligatoire.';
         $category = $part['category'];
+    }
+    else{
+        $data['category'] = $category;
     }
 
     // Comme l'image n'est pas obligatoire, on doit partir de l'information en base de donnée
-    $image = $part['picture'];
+   $image = $part['picture'];
     
     $price = (float)$_POST['price'] ?? 0;
     if ($price === 0) {
-        $messages['price'] = 'L\'attribut PRICE est obligatoire.';
         $price = (float)$part['price'];
+    }
+    else{
+        $data['price'] = $price;
     }
 
     //var_dump($messages);
 
     if(empty($messages)) {
-
+        //Local PHP
+       
+        if ($source !== 'api'){
         if (!empty($_FILES['image']['name']) && Upload::move('image', UPLOAD, $allowedTypes)) {
             
             $image = $_FILES['image']['name'];
 
         }
-
+        
         if (PartDAL::updateById($connexion, $id, $category,$name, $description, $image, $price)) {
 
             $messages['global'] = 'Le produit a été modifié.';
@@ -94,6 +112,34 @@ if (IS_POST) {
 
             $messages['global'] = 'Une erreur est survenue au moment de l\'enregistrement.';
 
+        }
+        }
+        else{
+            //API
+                if ($_FILES['image']['error'] === UPLOAD_ERR_OK) {
+
+            $data['picture'] = new CURLFile(
+                $_FILES['image']['tmp_name'],
+                $_FILES['image']['type'],
+                $_FILES['image']['name']
+            );
+
+        }
+            if (count($data) === 5){
+                //PUT
+                API::testPut($id,$data);
+                $messages['global'] = 'Le produit a été modifié PUT.';
+            $globalMessageColor = 'text-success';
+            }
+            else if (!empty($data)){
+                //PATCH
+                API::testPatch($id,$data);
+                $messages['global'] = 'Le produit a été modifié PATCH.';
+            $globalMessageColor = 'text-success';
+            }
+            else{
+                $messages = 'Tous les champs sont vides';
+            }
         }
 
     } else {
@@ -112,9 +158,9 @@ if (IS_POST) {
     $category = $part['category'];
 
 
-    $messages['global'] = 'Tous les champs, sauf image, sont obligatoires.';
 
 }
+
 
 ?>
 <!DOCTYPE html>
@@ -180,8 +226,17 @@ if (IS_POST) {
                         <input name="image" type="file" class="form-control" id="image" aria-describedby="imageHelp" accept=".jpg,.png,.webp,.avif">
                         <div id="imageHelp" class="form-text text-danger"><?= $messages['image'] ?? '' ?></div>
                     </div>
+                        <?php 
+                // Déterminer sur quel domaine est l'image pour avoir le bon URL
+                $imgSource = PRODUCT_IMG;
 
-                    <div><img class="pb-3" style="max-width:250px" src="<?= PRODUCT_IMG . '/' . $image ?>"/></div>
+                if (!empty($part['source']) && $part['source'] == 'api'){
+                    $imgSource = API_CDN;
+                }
+            ?>
+                     <img class="pb-3" style="max-width:250px"  src="<?= $imgSource . '/' . $part['picture'] ?>"  alt="<?= $part['name'] ?>">
+                
+
 
                     
                     
