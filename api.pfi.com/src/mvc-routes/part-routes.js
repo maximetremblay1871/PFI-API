@@ -35,7 +35,7 @@ export const partRoutes = [
         pattern: '/parts/:id',
         method: 'DELETE',
         handler: PartController.destroy,
-        allow: [],
+        allow: [ROLES.ADMIN],
         validateParams: {
             id: {
                 required: true,

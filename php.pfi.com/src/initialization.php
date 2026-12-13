@@ -42,7 +42,7 @@ define('IS_USER', IS_AUTH && $_SESSION['role'] === 0);
 
 $dbConfig = [
     "dbHost" => "127.0.0.1",
-    "dbPort" => 3307,
+    "dbPort" => 3306,
     "dbName" => "php-pfi-com",
     "dbUser" => "root",
     "dbPass" => "",

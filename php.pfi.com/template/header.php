@@ -28,11 +28,7 @@
                     </li>                    
 
 
-                    <?php if (IS_USER) : ?>
-                    <li>
-                        <a class="nav-link  <?= ACTIVE_PAGE === Page::Cart ? 'active' : '' ?>" href="<?= Page::Cart->url() ?>"><?= Page::Cart->text() ?> <i class="bi bi-cart fs-7"></i></a>
-                    </li>
-                    <?php endif; ?>
+                  
                 </ul>
 
                 <!--Connexion/Déconnexion/Administration-->
