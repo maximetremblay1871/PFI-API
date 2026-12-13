@@ -22,6 +22,26 @@ if (!empty($search)) {
     $products = PartDAL::selectAll($connexion);
 
 }
+// Produits provenant de l'API
+$apiProducts = API::getParts();
+
+foreach($apiProducts as $apiProduct) {
+
+    $products[] = [
+
+        'id' => $apiProduct['idPart'],
+        'category' => $apiProduct['category'],
+        'description' => $apiProduct['description'],
+        'picture' => $apiProduct['picture'],
+        'name' => $apiProduct['name'],
+        'price' => $apiProduct['price'],
+        'source' => 'api'
+
+    ];
+    
+} 
+
+//Fin produits API
 $cpus = [];
 $rams = [];
 $gpus = [];
@@ -44,25 +64,7 @@ foreach ($products as $part) {
     }
 }
 
-// Produits provenant de l'API
-// $apiProducts = API::getProducts();
 
-// foreach($apiProducts as $apiProduct) {
-
-//     $products[] = [
-
-//         'id' => $apiProduct['id'],
-//         'title' => $apiProduct['name'],
-//         'description' => '',
-//         'image' => $apiProduct['picture'],
-//         'alt' => '',
-//         'price' => $apiProduct['price'],
-//         'source' => 'api'
-
-//     ];
-    
-// } 
-// Fin produits API
 
 ?>
 <!--Ligne qui contient des colonnes-Row-->

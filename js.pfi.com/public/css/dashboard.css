@@ -1,0 +1,29 @@
+/* Style only the truly active tab */
+.custom-tabs .nav-link{
+    color:black;
+}
+
+.custom-tabs .nav-link.active {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.nav{
+    border-bottom: solid 1px gray;
+}
+
+#product img {
+    max-width: 50px;
+    height: auto;
+    position: relative;
+    border: solid 1px black;
+    scale:1;
+    transition: scale 0.3s ease-in-out;
+    transform-origin: bottom left;
+}
+
+#product img:hover {
+    scale: 5;    
+    z-index: 1;
+}
+

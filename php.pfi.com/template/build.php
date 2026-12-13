@@ -3,6 +3,7 @@
 // Par simplicité on ne valide pas l'existence du fichier
 require_once CORE . '/Database.php';
 require_once SRC . '/BuildDAL.php';
+require_once VENDOR . '/RentalFleet/API.php';
 
 $connexion = Database::getConnexion($dbConfig);
 $builds = [];
@@ -20,6 +21,26 @@ if (!empty($search)) {
     $builds = BuildDAL::selectAll($connexion);
 
 }
+// Produits provenant de l'API
+$apiProducts = API::getBuilds();
+
+foreach($apiProducts as $apiProduct) {
+
+    $builds[] = [
+
+        'id' => $apiProduct['idBuild'],
+        'cpu' => $apiProduct['cpu'],
+        'ram' => $apiProduct['ram'],
+        'gpu' => $apiProduct['gpu'],
+        'motherboard' => $apiProduct['motherboard'],
+        'category' => $apiProduct['category'],
+        'source' => 'api'
+
+    ];
+    
+} 
+
+//Fin produits API
 
 ?>
 <!--Ligne qui contient des colonnes-Row-->
