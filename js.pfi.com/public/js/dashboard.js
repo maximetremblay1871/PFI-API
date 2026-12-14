@@ -83,7 +83,7 @@ loginForm.addEventListener('submit', async (event) => {
                 loginForm.reset();
                 globalMessage.textContent = '';
                 selectTab('#home-tab');
-
+    
                 break;
 
             case 401:
@@ -135,15 +135,15 @@ logoutButton.addEventListener('click', async (event) => {
 
             default:
 
-                globalMessage.textContent = CONST.TEXT.errorOccurred;
+            globalMessage.textContent = response.status + ' : ' + await response.text();
 
                 break;
         }
 
     } catch(error) {
 
-        globalMessage.textContent = CONST.TEXT.errorOccurred;
-        console.log(error.message);
+        globalMessage.textContent = error.message;
+        console.log(error);
 
     }
 

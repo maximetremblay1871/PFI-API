@@ -35,7 +35,7 @@ const ClientTab = {
             data.forEach(client => {
 
                 const p = document.createElement('p');
-                p.textContent = client.id + ', ' + client.companyName + ', ' + client.picture + ', ' + client.courriel;
+                p.textContent = client.id + ', ' + client.companyName + ', ' + client.picture + ', ' + client.email;
 
                 // Ajout d'un bouton supprimer
                 const deleteButton = document.createElement('button');
@@ -114,13 +114,13 @@ const ClientTab = {
                 inputPicture.dataset.picture = client.picture;
                 inputPicture.classList.add('mx-2');
 
-                const inputCourriel = document.createElement('input');
-                inputCourriel.type = 'email';
-                inputCourriel.name = CONST.CLIENT.courriel;
-                inputCourriel.placeholder = 'Email';
-                inputCourriel.value = client.courriel;
-                inputCourriel.dataset.courriel = client.courriel;
-                inputCourriel.classList.add('mx-2');
+                const inputEmail = document.createElement('input');
+                inputEmail.type = 'email';
+                inputEmail.name = CONST.CLIENT.email;
+                inputEmail.placeholder = 'Email';
+                inputEmail.value = client.email;
+                inputEmail.dataset.email = client.email;
+                inputEmail.classList.add('mx-2');
 
                 const inputRole = document.createElement('input');
                 inputRole.type = 'text';
@@ -174,7 +174,7 @@ const ClientTab = {
                 form.appendChild(inputId);
                 form.appendChild(inputCompanyName);
                 form.appendChild(inputPicture);
-                form.appendChild(inputCourriel);
+                form.appendChild(inputEmail);
                 form.appendChild(inputRole);
                 form.appendChild(inputRevoked);
                 form.appendChild(saveButton);
@@ -229,7 +229,7 @@ const ClientTab = {
             //     // .split('\\').pop() est temporaire car on simule le fichier en utilisant son nom
             //     picture : form.elements[CONST.CLIENT.picture].value.split('\\').pop(),
 
-            //     courriel : form.elements[CONST.CLIENT.courriel].value
+            //     email : form.elements[CONST.CLIENT.email].value
 
             // };
 
@@ -269,7 +269,7 @@ const ClientTab = {
             // formData.append('data', JSON.stringify(
             //          {
             //          companyName : form.elements[CONST.CLIENT.companyName].value,
-            //          courriel : form.elements[CONST.CLIENT.courriel].value
+            //          email : form.elements[CONST.CLIENT.email].value
             //          }
             // ));
 
@@ -328,7 +328,7 @@ const ClientTab = {
 
                     ClientTab.displayGlobalMessage(CONST.TEXT.clientEmailAlreadyExists, false);
 
-                    form.elements[CONST.CLIENT.courriel].focus();
+                    form.elements[CONST.CLIENT.email].focus();
 
                     break;
 
@@ -382,7 +382,7 @@ const ClientTab = {
 
             const companyNameInput = form.elements[CONST.CLIENT.companyName];
             const pictureInput = form.elements[CONST.CLIENT.picture];
-            const courrielInput = form.elements[CONST.CLIENT.courriel];
+            const emailInput = form.elements[CONST.CLIENT.email];
             const revokedInput = form.elements[CONST.CLIENT.revoked];
 
             // On va obtenir la valeur des champs
@@ -393,7 +393,7 @@ const ClientTab = {
                 // .split('\\').pop() est temporaire car onsimule le fichier en utilisant son nom
                 picture : pictureInput.value.split('\\').pop(),
 
-                courriel : courrielInput.value,
+                email : emailInput.value,
 
                 revoked : revokedInput.value
 
@@ -402,7 +402,7 @@ const ClientTab = {
             const formData = new FormData();
             formData.append(CONST.CLIENT.companyName, companyNameInput.value);
             formData.append(CONST.CLIENT.picture, pictureInput.files[0]);
-            formData.append(CONST.CLIENT.courriel, courrielInput.value);
+            formData.append(CONST.CLIENT.email, emailInput.value);
             formData.append(CONST.CLIENT.revoked, revokedInput.value);
 
             // On va retirer ceux qui n'ont pas changé
@@ -416,7 +416,7 @@ const ClientTab = {
                 pictureInput.value = '';
             }
 
-            if (data.courriel === courrielInput.dataset.courriel) formData.delete(CONST.CLIENT.courriel);
+            if (data.email === emailInput.dataset.email) formData.delete(CONST.CLIENT.email);
 
             if (data.revoked === revokedInput.dataset.revoked) formData.delete(CONST.CLIENT.revoked);
 
@@ -472,9 +472,9 @@ const ClientTab = {
 
                     }
 
-                    if (formData.has("courriel")) {
+                    if (formData.has("email")) {
 
-                        courrielInput.dataset.courriel = courrielInput.value; 
+                        emailInput.dataset.email = emailInput.value; 
 
                     }
 
@@ -548,7 +548,7 @@ const ClientTab = {
 
             form.elements[CONST.CLIENT.companyName].value = form.elements[CONST.CLIENT.companyName].dataset.companyName;
             form.elements[CONST.CLIENT.picture].value = '';
-            form.elements[CONST.CLIENT.courriel].value = form.elements[CONST.CLIENT.courriel].dataset.courriel;
+            form.elements[CONST.CLIENT.email].value = form.elements[CONST.CLIENT.email].dataset.email;
             form.elements[CONST.CLIENT.revoked].value = form.elements[CONST.CLIENT.revoked].dataset.revoked;
 
         } catch (error) {

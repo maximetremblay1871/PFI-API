@@ -1,4 +1,4 @@
-export const API_DOMAIN = 'http://api.pfi.com';  // changed
+export const API_DOMAIN = 'http://api.pfi.com:3010';  // changed  must add .com
 export const API_CDN = 'http://cdn.pfi.com:8080/'; // changed
 // export const API_KEY = 'api_sk_dev_xYhXX8FWSobNiofGEBl3i-10KLVJXOoaUxFDxFYFDfU';   // JWT COOKIE INSTEAD
 
@@ -14,7 +14,7 @@ export const METHOD = Object.freeze({
 export const ROUTE = Object.freeze({
     
     // Structure de base
-    products : '/clients', // changed to clients
+    clients : '/clients', // changed to clients
 
     // Structure avancée permettant des informations supplémentaires
     getProducts : { route : '/clients', method : METHOD.get },
@@ -69,10 +69,14 @@ export const TEXT = Object.freeze({    // changed from products to clients
     
 });
 
-export const PRODUCT = Object.freeze({   // changed from products to clients
+export const CLIENT = Object.freeze({  // changed from products to clients
     id : 'id',
-    name : 'name',
+    companyName : 'companyName',
     picture : 'picture',
-    price : 'price'
+    email : 'email',
+    password : 'password',
+    revoked : 'revoked',
+    role : 'role',
+    apiKey : 'apiKey'
 });
 

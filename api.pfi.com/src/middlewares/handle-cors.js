@@ -8,6 +8,7 @@ const handleCORS = (req, res) => {
         'http://js.pfi.com:8080',
         'http://js.pfi.com',
         'https://js.pfi.com'
+     
     ];
 
     const origin = req.headers['origin'];

@@ -9,6 +9,7 @@ import { buildRoutes } from "#mvc-routes/build-routes.js";
 import { buildRoutesV2 } from "#mvc-routes/build-routes-v2.js";
 import { authRoutes } from "#mvc-routes/auth-routes.js";
 import { apiRoutes } from "#mvc-routes/api-routes.js";
+import { clientRoutes } from "#mvc-routes/client-routes.js";
 
 // Par simplicité nous rassemblons les groupe de routes en une seule variable
 const routes = [
@@ -16,6 +17,7 @@ const routes = [
     ...partRoutesV2,
     ...buildRoutes,
     ...buildRoutesV2,
+    ...clientRoutes,
     ...authRoutes,
     ...apiRoutes
 

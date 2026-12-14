@@ -50,8 +50,8 @@ const AuthenticationManager = {
         'HttpOnly',                  // Prevents XSS script access via document.cookie
         'Path=/',                    // Cookie sent for all backend endpoints
         `Max-Age=${lifespan}`,       // Lifespan in seconds
-        'Secure',                    // Can only be sent over encrypted HTTPS
-        'SameSite=None'              // None: Allows the cookie to be sent on cross-site requests.
+        // 'Secure',                    // Can only be sent over encrypted HTTPS
+        'SameSite=Lax'              // None: Allows the cookie to be sent on cross-site requests.
         ].filter(Boolean).join('; ');
 
     },
@@ -65,8 +65,8 @@ const AuthenticationManager = {
         'HttpOnly',                  // Prevents XSS script access via document.cookie
         'Path=/',                    // Cookie sent for all backend endpoints
         'Max-Age=0',                 // Lifespan in seconds (1 hour)
-        'Secure',
-        'SameSite=None'
+        //'Secure',
+        'SameSite=Lax'
         ].filter(Boolean).join('; '); 
 
     },
